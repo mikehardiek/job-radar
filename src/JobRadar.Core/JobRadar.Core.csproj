@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="Locations\places.json" LogicalName="JobRadar.Core.Locations.places.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="JobRadar.Tests" />
+  </ItemGroup>
+</Project>

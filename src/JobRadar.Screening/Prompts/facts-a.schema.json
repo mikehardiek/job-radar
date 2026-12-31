@@ -1,0 +1,362 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "$defs": {
+  "section": {
+   "type": "string",
+   "enum": [
+    "required",
+    "preferred",
+    "responsibilities",
+    "company_blurb",
+    "benefits",
+    "other"
+   ]
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "quote": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "yesno": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unknown"
+     ]
+    },
+    "quote": {
+     "$ref": "#/$defs/quote"
+    },
+    "section": {
+     "$ref": "#/$defs/section"
+    },
+    "confidence": {
+     "$ref": "#/$defs/confidence"
+    }
+   },
+   "required": [
+    "value",
+    "quote",
+    "section",
+    "confidence"
+   ]
+  }
+ },
+ "properties": {
+  "location_options": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "remote",
+       "hybrid",
+       "onsite",
+       "unknown"
+      ]
+     },
+     "places": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "country": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "allowed_states": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "excluded_states": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "quote": {
+      "$ref": "#/$defs/quote"
+     }
+    },
+    "required": [
+     "kind",
+     "places",
+     "country",
+     "allowed_states",
+     "excluded_states",
+     "quote"
+    ]
+   }
+  },
+  "salary": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "min": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "max": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "bound": {
+      "type": "string",
+      "enum": [
+       "range",
+       "exact",
+       "minimum",
+       "maximum"
+      ]
+     },
+     "currency": {
+      "type": "string"
+     },
+     "period": {
+      "type": "string",
+      "enum": [
+       "year",
+       "hour",
+       "week",
+       "month",
+       "unknown"
+      ]
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "base",
+       "ote",
+       "level",
+       "not_base",
+       "unknown"
+      ]
+     },
+     "places": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "quote": {
+      "$ref": "#/$defs/quote"
+     }
+    },
+    "required": [
+     "min",
+     "max",
+     "bound",
+     "currency",
+     "period",
+     "kind",
+     "places",
+     "quote"
+    ]
+   }
+  },
+  "compensation_extras": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "annual_bonus",
+       "signing_bonus",
+       "commission",
+       "equity"
+      ]
+     },
+     "percent": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "quote": {
+      "$ref": "#/$defs/quote"
+     }
+    },
+    "required": [
+     "type",
+     "percent",
+     "amount",
+     "quote"
+    ]
+   }
+  },
+  "clearance": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "active_required",
+      "obtainable_sponsored",
+      "none",
+      "unknown"
+     ]
+    },
+    "quote": {
+     "$ref": "#/$defs/quote"
+    },
+    "section": {
+     "$ref": "#/$defs/section"
+    },
+    "confidence": {
+     "$ref": "#/$defs/confidence"
+    }
+   },
+   "required": [
+    "value",
+    "quote",
+    "section",
+    "confidence"
+   ]
+  },
+  "employer_type": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "direct",
+      "agency_named_client",
+      "agency_unnamed_client",
+      "reposting_account",
+      "unknown"
+     ]
+    },
+    "quote": {
+     "$ref": "#/$defs/quote"
+    },
+    "section": {
+     "$ref": "#/$defs/section"
+    },
+    "confidence": {
+     "$ref": "#/$defs/confidence"
+    }
+   },
+   "required": [
+    "value",
+    "quote",
+    "section",
+    "confidence"
+   ]
+  },
+  "contract_or_w2": {
+   "$ref": "#/$defs/yesno"
+  },
+  "seniority_fit": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "ic_senior",
+      "staff_plus",
+      "junior",
+      "manager",
+      "unknown"
+     ]
+    },
+    "quote": {
+     "$ref": "#/$defs/quote"
+    },
+    "section": {
+     "$ref": "#/$defs/section"
+    },
+    "confidence": {
+     "$ref": "#/$defs/confidence"
+    }
+   },
+   "required": [
+    "value",
+    "quote",
+    "section",
+    "confidence"
+   ]
+  },
+  "ote_not_base": {
+   "$ref": "#/$defs/yesno"
+  },
+  "travel_heavy": {
+   "$ref": "#/$defs/yesno"
+  }
+ },
+ "required": [
+  "location_options",
+  "salary",
+  "compensation_extras",
+  "clearance",
+  "employer_type",
+  "contract_or_w2",
+  "seniority_fit",
+  "ote_not_base",
+  "travel_heavy"
+ ]
+}

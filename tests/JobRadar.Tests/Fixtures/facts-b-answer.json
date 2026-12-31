@@ -1,0 +1,20 @@
+{
+  "languages_required": [
+    { "language": "Python", "hard_requirement": true, "is_primary": true, "years_required": 5, "equivalent_accepted": false, "section": "required", "quote": "5+ years of Python" }
+  ],
+  "iac_years_required": { "value": "mentioned_no_years", "tools": ["Terraform"], "years": null, "quote": "Experience with Terraform", "section": "preferred", "confidence": "medium" },
+  "cloud": { "value": "specific_clouds", "clouds_named": ["AWS", "GCP"], "quote": "deploy on AWS or GCP", "section": "required", "confidence": "high" },
+  "agent_requirement": { "value": "none", "frameworks_named": [], "quote": null, "section": "other", "confidence": "high" },
+  "agents_are_product": { "value": "no", "quote": null, "section": "other", "confidence": "high" },
+  "security_domain_required": { "value": "no", "quote": null, "section": "other", "confidence": "high" },
+  "enterprise_platform_years_required": [],
+  "staff_scope": { "value": "org_wide_direction", "quote": "set technical direction across the engineering org", "section": "responsibilities", "confidence": "high" },
+  "mostly_mentoring": { "value": "yes", "quote": "most of your time mentoring engineers", "section": "responsibilities", "confidence": "medium" },
+  "devrel": { "value": "yes", "quote": "speak at developer conferences", "section": "responsibilities", "confidence": "medium" },
+  "stack_hits": [
+    { "item": "Python", "section": "required", "quote": "5+ years of Python" },
+    { "item": "postgres", "section": "preferred", "quote": "Postgres" }
+  ],
+  "deep_distributed_systems_required": { "value": "no", "quote": null, "section": "other", "confidence": "high" },
+  "self_disqualifier": { "value": "no", "quote": null, "section": "other", "confidence": "high" }
+}

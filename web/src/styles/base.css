@@ -1,0 +1,243 @@
+/* Crisp: the shared look. Every page styles through these values. */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --fg: #0f172a;
+  --muted: #64748b;
+  --faint: #94a3b8;
+  --line: #e2e8f0;
+  --accent: #4f46e5;
+  --on-accent: #ffffff;
+  --danger: #dc2626;
+  --warn: #b45309;
+  --warn-bg: #fffdf5;
+  --warn-line: #fcd34d;
+  --shadow: 0 1px 2px rgb(15 23 42 / 5%);
+  --radius: 8px;
+  --pay: #047857;
+  --selected-bg: #eef2ff;
+
+  /* Status colours: column rules, dots and pills. */
+  --st-lead: #8b5cf6;
+  --st-applied: #64748b;
+  --st-interviewing: #3b82f6;
+  --st-offer: #22c55e;
+  --st-rejected: #dc2626;
+  --st-closed: #94a3b8;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --surface: #131c2e;
+    --fg: #e2e8f0;
+    --muted: #94a3b8;
+    --faint: #7c8aa0;
+    --line: #26324a;
+    --accent: #a5b4fc;
+    --on-accent: #111827;
+    --danger: #f87171;
+    --warn: #fbbf24;
+    --warn-bg: #2a2110;
+    --warn-line: #a16207;
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%);
+    --pay: #34d399;
+    --selected-bg: rgb(129 140 248 / 14%);
+    --st-lead: #a78bfa;
+    --st-applied: #94a3b8;
+    --st-interviewing: #60a5fa;
+    --st-offer: #4ade80;
+    --st-rejected: #f87171;
+    --st-closed: #64748b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+a {
+  color: var(--accent);
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+h1 {
+  font-size: 1.4rem;
+  margin: 0 0 0.75rem;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button.secondary {
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--line);
+  font-weight: 500;
+}
+button.link-button {
+  background: none;
+  color: var(--accent);
+  border-color: transparent;
+  font-weight: 500;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0.25rem;
+  padding: 0 0.6rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+}
+label {
+  display: block;
+  margin-bottom: 1rem;
+}
+.error {
+  color: var(--danger);
+}
+.warning {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.page,
+.login {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+.login {
+  max-width: 24rem;
+}
+
+/* Header: phone = brand and nav on one row, run info below; 48rem+ = one row. */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+  padding: 0 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 48px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.brand-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+}
+.app-nav {
+  display: flex;
+  gap: 1rem;
+}
+.app-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 500;
+}
+.app-nav a.active {
+  color: var(--fg);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.app-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  width: 100%;
+  padding: 0.25rem 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.app-run button {
+  font-size: 0.9rem;
+}
+.app-run button.link-button {
+  padding: 0 0.25rem;
+}
+.run-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* Narrow phones: the mark stands in for the name so brand and nav share row 1. */
+@media (max-width: 29.99rem) {
+  .app-header {
+    gap: 0 0.9rem;
+  }
+  .app-nav {
+    gap: 0.9rem;
+  }
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .app-run {
+    gap: 0 0.75rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .app-header {
+    flex-wrap: nowrap;
+    padding: 0 1.5rem;
+  }
+  .app-run {
+    width: auto;
+    margin-left: auto;
+    justify-content: flex-end;
+    padding: 0.25rem 0;
+  }
+}
+

@@ -1,0 +1,360 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "$defs": {
+  "section": {
+   "type": "string",
+   "enum": [
+    "required",
+    "preferred",
+    "responsibilities",
+    "company_blurb",
+    "benefits",
+    "other"
+   ]
+  },
+  "confidence": {
+   "type": "string",
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ]
+  },
+  "quote": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "yesno": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "yes",
+      "no",
+      "unknown"
+     ]
+    },
+    "quote": {
+     "$ref": "#/$defs/quote"
+    },
+    "section": {
+     "$ref": "#/$defs/section"
+    },
+    "confidence": {
+     "$ref": "#/$defs/confidence"
+    }
+   },
+   "required": [
+    "value",
+    "quote",
+    "section",
+    "confidence"
+   ]
+  }
+ },
+ "properties": {
+  "languages_required": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "language": {
+      "type": "string"
+     },
+     "hard_requirement": {
+      "type": "boolean"
+     },
+     "is_primary": {
+      "type": "boolean"
+     },
+     "years_required": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "equivalent_accepted": {
+      "type": "boolean"
+     },
+     "section": {
+      "$ref": "#/$defs/section"
+     },
+     "quote": {
+      "$ref": "#/$defs/quote"
+     }
+    },
+    "required": [
+     "language",
+     "hard_requirement",
+     "is_primary",
+     "years_required",
+     "equivalent_accepted",
+     "section",
+     "quote"
+    ]
+   }
+  },
+  "iac_years_required": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "years_required",
+      "years_preferred",
+      "mentioned_no_years",
+      "not_mentioned",
+      "unknown"
+     ]
+    },
+    "tools": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "years": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "quote": {
+     "$ref": "#/$defs/quote"
+    },
+    "section": {
+     "$ref": "#/$defs/section"
+    },
+    "confidence": {
+     "$ref": "#/$defs/confidence"
+    }
+   },
+   "required": [
+    "value",
+    "tools",
+    "years",
+    "quote",
+    "section",
+    "confidence"
+   ]
+  },
+  "cloud": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "aws_only_required",
+      "specific_clouds",
+      "cloud_agnostic",
+      "not_mentioned",
+      "unknown"
+     ]
+    },
+    "quote": {
+     "$ref": "#/$defs/quote"
+    },
+    "section": {
+     "$ref": "#/$defs/section"
+    },
+    "confidence": {
+     "$ref": "#/$defs/confidence"
+    },
+    "clouds_named": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "value",
+    "quote",
+    "section",
+    "confidence",
+    "clouds_named"
+   ]
+  },
+  "agent_requirement": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "required",
+      "exposure",
+      "none",
+      "unknown"
+     ]
+    },
+    "frameworks_named": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "quote": {
+     "$ref": "#/$defs/quote"
+    },
+    "section": {
+     "$ref": "#/$defs/section"
+    },
+    "confidence": {
+     "$ref": "#/$defs/confidence"
+    }
+   },
+   "required": [
+    "value",
+    "frameworks_named",
+    "quote",
+    "section",
+    "confidence"
+   ]
+  },
+  "agents_are_product": {
+   "$ref": "#/$defs/yesno"
+  },
+  "security_domain_required": {
+   "$ref": "#/$defs/yesno"
+  },
+  "enterprise_platform_years_required": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "platform": {
+      "type": "string"
+     },
+     "years": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "required": {
+      "type": "boolean"
+     },
+     "section": {
+      "$ref": "#/$defs/section"
+     },
+     "quote": {
+      "$ref": "#/$defs/quote"
+     }
+    },
+    "required": [
+     "platform",
+     "years",
+     "required",
+     "section",
+     "quote"
+    ]
+   }
+  },
+  "staff_scope": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "none",
+      "some_cross_team",
+      "org_wide_direction",
+      "unknown"
+     ]
+    },
+    "quote": {
+     "$ref": "#/$defs/quote"
+    },
+    "section": {
+     "$ref": "#/$defs/section"
+    },
+    "confidence": {
+     "$ref": "#/$defs/confidence"
+    }
+   },
+   "required": [
+    "value",
+    "quote",
+    "section",
+    "confidence"
+   ]
+  },
+  "mostly_mentoring": {
+   "$ref": "#/$defs/yesno"
+  },
+  "devrel": {
+   "$ref": "#/$defs/yesno"
+  },
+  "stack_hits": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "item": {
+      "type": "string"
+     },
+     "section": {
+      "$ref": "#/$defs/section"
+     },
+     "quote": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "item",
+     "section",
+     "quote"
+    ]
+   }
+  },
+  "deep_distributed_systems_required": {
+   "$ref": "#/$defs/yesno"
+  },
+  "self_disqualifier": {
+   "$ref": "#/$defs/yesno"
+  }
+ },
+ "required": [
+  "languages_required",
+  "iac_years_required",
+  "cloud",
+  "agent_requirement",
+  "agents_are_product",
+  "security_domain_required",
+  "enterprise_platform_years_required",
+  "staff_scope",
+  "mostly_mentoring",
+  "devrel",
+  "stack_hits",
+  "deep_distributed_systems_required",
+  "self_disqualifier"
+ ]
+}

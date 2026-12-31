@@ -1,0 +1,778 @@
+.page {
+  margin: 0 auto;
+  padding: 1rem 16px 7rem;
+}
+.page-narrow {
+  max-width: 40rem;
+}
+.page-wide {
+  max-width: 64rem;
+}
+/* A desktop window gets more room; phones keep the columns above. */
+@media (min-width: 64rem) {
+  .page-narrow {
+    max-width: 64rem;
+  }
+  .page-wide {
+    max-width: 80rem;
+  }
+}
+
+.filters-wrap {
+  margin-bottom: 1rem;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.filters-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.filters-more label {
+  flex: 1 1 10rem;
+  margin-bottom: 0;
+}
+button.chip {
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--line);
+  border-radius: 999px;
+  font-weight: 500;
+}
+button.chip.chip-on {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+button.secondary,
+a.button.secondary {
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--line);
+  font-weight: 500;
+}
+a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.job-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.job-row {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.job-score {
+  flex: none;
+  width: 2.75rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+}
+.job-main {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.job-title {
+  font-size: 1.05rem;
+  margin: 0 0 0.2rem;
+}
+.job-title a {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  padding-right: 0.5rem;
+}
+.job-meta {
+  margin: 0.1rem 0;
+  color: var(--muted);
+}
+.job-closed {
+  margin: 0.2rem 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+.notice-taken-down {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--danger);
+  color: var(--danger);
+  font-weight: 600;
+}
+.badge {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0;
+  padding: 0;
+  list-style: none;
+}
+.tag {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+.tag-flag {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.job-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.empty {
+  color: var(--muted);
+}
+
+.toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
+}
+.toast-text {
+  flex: 1 1 12rem;
+}
+
+.job-view section > h2,
+.job-view section > h3 {
+  font-size: 1.1rem;
+  margin: 1.25rem 0 0.4rem;
+}
+.facts div {
+  display: flex;
+  gap: 0.75rem;
+}
+.facts dt {
+  min-width: 8rem;
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+}
+.posting {
+  overflow-wrap: anywhere;
+}
+/* Wide code and tables in the prep document scroll on their own, so the page never widens on a phone. */
+.prep pre,
+.prep table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.prep table {
+  display: block;
+}
+.posting mark {
+  background: #f6e27a;
+  color: #1d1f21;
+}
+
+/* Applications and the application page */
+select {
+  display: block;
+  min-height: 44px;
+  margin-top: 0.25rem;
+  padding: 0 0.6rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+}
+.muted {
+  color: var(--muted);
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tag {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.reposted {
+  font-weight: 600;
+}
+.status-bar {
+  padding: 0.75rem;
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+button.tab {
+  background: transparent;
+  color: var(--fg);
+  border-color: transparent;
+  border-radius: 6px 6px 0 0;
+}
+button.tab.tab-on {
+  border-color: var(--line);
+  border-bottom-color: var(--bg);
+  font-weight: 600;
+}
+.file-row,
+.answer-item,
+.note-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.file-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.file-kind,
+.note-date {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.answer-question {
+  margin: 0;
+  font-weight: 600;
+}
+.answer-text,
+.note-text,
+.posting-text {
+  margin: 0.25rem 0;
+  white-space: pre-wrap;
+}
+
+
+/* Applications board */
+.page-full {
+  max-width: 120rem;
+  padding-inline: 1rem;
+}
+.board-head {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.board-head h1 {
+  margin: 0;
+}
+.subtitle {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.board-col {
+  min-width: 0;
+}
+.st-lead { --st: var(--st-lead); }
+.st-applied { --st: var(--st-applied); }
+.st-interviewing { --st: var(--st-interviewing); }
+.st-offer { --st: var(--st-offer); }
+.board-col-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.6rem;
+  padding: 0.25rem 0.1rem 0.4rem;
+  border-bottom: 2px solid var(--st);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.board-col-head .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--st);
+}
+.board-col-head .count {
+  color: var(--faint);
+  font-weight: 500;
+}
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--fg);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.card:hover {
+  border-color: var(--accent);
+}
+.card.overdue {
+  background: var(--warn-bg);
+  border-color: var(--warn-line);
+}
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.card-company {
+  font-weight: 650;
+}
+.card-role {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.card-next {
+  margin-top: 0.2rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+.card-where {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  margin-top: 0.2rem;
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+.card-meta .warning {
+  font-size: 0.75rem;
+}
+.tag-warn {
+  flex: none;
+  border-color: var(--warn-line);
+  color: var(--warn);
+  font-size: 0.7rem;
+}
+button.more {
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+}
+@media (min-width: 48rem) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .page-full {
+    padding-inline: 1.5rem;
+  }
+  .board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+/* Phone: stage tabs show one column at a time. 48rem+: all columns, no tabs. */
+.board-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+}
+button.board-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.2rem 0.25rem;
+  border-color: var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.board-tab-count {
+  font-weight: 700;
+}
+button.board-tab.board-tab-on {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+@media (max-width: 47.99rem) {
+  .board[data-selected] .board-col {
+    display: none;
+  }
+  .board[data-selected='LEAD'] .board-col[data-stage='LEAD'],
+  .board[data-selected='APPLIED'] .board-col[data-stage='APPLIED'],
+  .board[data-selected='INTERVIEWING'] .board-col[data-stage='INTERVIEWING'],
+  .board[data-selected='OFFER'] .board-col[data-stage='OFFER'] {
+    display: block;
+  }
+}
+@media (min-width: 48rem) {
+  .board-tabs {
+    display: none;
+  }
+}
+
+/* Concluded */
+.concluded {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.concluded h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+}
+.outcome h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.outcome .count {
+  color: var(--faint);
+  font-weight: 500;
+}
+.outcome-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.outcome-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.outcome-list li:first-child {
+  border-top: 0;
+}
+.outcome-list a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.outcome-list time {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 0.8rem;
+}
+
+/* Inbox rows: title, then pay, then company; the rest small. */
+.inbox-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.inbox-list:empty {
+  display: none;
+}
+.inbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.inbox-row:first-child {
+  border-top: 0;
+}
+.inbox-row[aria-current='true'] {
+  background: var(--selected-bg);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.inbox-score {
+  flex: none;
+  width: 2.25rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+}
+.inbox-main {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.inbox-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.75rem;
+}
+.inbox-title {
+  color: var(--fg);
+  font-weight: 650;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.inbox-title:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.inbox-pay {
+  color: var(--pay);
+  font-weight: 650;
+  font-size: 0.85rem;
+}
+.inbox-nopay {
+  color: var(--faint);
+  font-size: 0.8rem;
+}
+.inbox-company {
+  margin-top: 0.1rem;
+  font-size: 0.85rem;
+}
+.inbox-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.6rem;
+  margin-top: 0.2rem;
+  color: var(--faint);
+  font-size: 0.75rem;
+}
+.inbox-row .tags {
+  display: inline-flex;
+  margin: 0.25rem 0.35rem 0 0;
+}
+.inbox-row .tag {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.inbox-row .tag-flag {
+  color: var(--danger);
+}
+.pill-new {
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--selected-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+.inbox-actions button {
+  font-size: 0.85rem;
+  padding: 0 0.8rem;
+}
+
+/* Job page and Inbox pane */
+.job-pay {
+  margin: 0.15rem 0;
+  color: var(--pay);
+  font-weight: 650;
+}
+
+/* Inbox split view (64rem and up): the list and the selected job scroll on their own under the header. */
+.inbox-page {
+  max-width: none;
+  padding: 0;
+}
+.inbox-split {
+  display: grid;
+  grid-template-columns: clamp(24rem, 34%, 30rem) minmax(0, 1fr);
+  height: calc(100dvh - 3.1rem);
+}
+.inbox-list-col {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 1rem 1rem 6rem 1.5rem;
+  border-right: 1px solid var(--line);
+}
+.inbox-list-col > button.secondary {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+.inbox-pane {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 1.25rem 2rem 6rem;
+  background: var(--surface);
+}
+.inbox-pane .job-view {
+  max-width: 52rem;
+}
+.inbox-pane .job-view-title {
+  font-size: 1.35rem;
+  margin: 0 0 0.35rem;
+}
+.inbox-pane .posting {
+  line-height: 1.6;
+}
+
+/* Upcoming rounds panel, interviews and prep tabs. One column, so it holds on a phone as it is. */
+.upcoming {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.upcoming h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.upcoming-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.upcoming-row {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 0.75rem;
+  row-gap: 0.1rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.upcoming-list li:first-child .upcoming-row {
+  border-top: 0;
+}
+.upcoming-when {
+  font-weight: 600;
+}
+.upcoming-with {
+  grid-column: 2;
+  font-size: 0.85rem;
+}
+.upcoming-row.overdue {
+  background: var(--warn-bg);
+}
+.upcoming-row.overdue .upcoming-when,
+.upcoming-row .warning {
+  color: var(--warn);
+}
+@media (max-width: 47.99rem) {
+  .upcoming-row {
+    grid-template-columns: 1fr;
+  }
+  .upcoming-with {
+    grid-column: 1;
+  }
+}
+.round-list,
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.round-item,
+.contact-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.round-head,
+.round-item p {
+  margin: 0.1rem 0;
+}
+.round-cancelled {
+  opacity: 0.6;
+}
+.round-text summary {
+  cursor: pointer;
+  padding: 0.35rem 0;
+}
+.round-text h3 {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+.tabs {
+  flex-wrap: wrap;
+}

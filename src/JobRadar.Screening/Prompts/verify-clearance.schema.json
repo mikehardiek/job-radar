@@ -1,0 +1,9 @@
+{
+ "type": "object",
+ "additionalProperties":false,
+ "properties": {
+  "clearance": { "type": "string", "enum": ["held_required", "obtainable", "none", "unclear"] },
+  "quote": { "type": "string" }
+ },
+ "required": ["clearance", "quote"]
+}

@@ -1,0 +1,13 @@
+#!/bin/sh
+# $1: remote name (or URL), $2: remote URL
+# stdin lines: <local_ref> <local_sha> <remote_ref> <remote_sha>
+remote="$1"
+ranges=""
+refs=""
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -n "$local_sha" ] || continue
+  ranges="$ranges,$remote_sha..$local_sha"
+  refs="$refs $local_ref $remote_ref"
+done
+[ -n "$ranges" ] || exit 0
+exec pwsh -NoProfile -File scripts/privacy-scan.ps1 -Mode Push -Remote "$remote" -PushRanges "${ranges#,}" -PushRefs "${refs# }"

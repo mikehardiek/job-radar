@@ -1,0 +1,283 @@
+{
+  "salary": {
+    "floorUsd": 120000,
+    "ceilingUsd": 300000
+  },
+  "titles": {
+    "removals": [
+      {
+        "category": "non-software engineering",
+        "pattern": "\\b(mechanical|electrical|civil|chemical|structural|manufacturing|process|industrial|hardware|field service|landscape|rf|optical|propulsion|aerospace|materials|environmental|petroleum|mining|nuclear|biomedical|packaging|controls|facilities|maintenance|construction|geotechnical|piping|hvac)\\s+(engineer|architect|engineering)\\b",
+        "rescueTokens": [
+          "software",
+          "platform",
+          "backend",
+          "back end",
+          "full stack",
+          "fullstack",
+          "cloud",
+          "data platform",
+          "devops",
+          "infrastructure",
+          "api",
+          "services",
+          "web",
+          "developer",
+          ".net",
+          "java",
+          "python"
+        ]
+      },
+      {
+        "category": "civil, utilities, field and safety",
+        "pattern": "\\b(bridge|roadway|traffic|drainage|water|wastewater|stormwater|transportation|highway|plumbing|fire protection|building|substation|transmission line|distribution|power systems?|protection (&|and) control|utility|utilities|osp|pipeline|energy|resident|cost|estimating|commissioning)\\b(?=(\\s+[\\w&/-]+)?\\s+(engineer|engineering)\\b)|\\b(engineering )?geologist\\b|\\bengineering technician\\b|\\bengineer[- ]in[- ]training\\b|\\b(field(?!\\s+application)|service|customer service|manufacturing|operating|plant|maintenance|equipment|process|r&d|product development|supplier)\\b(?=(\\s+[\\w&/-]+)?\\s+(engineer|engineering)\\b)|\\btechnician\\b|\\b(safety|system safety|functional safety|environmental|regulatory)\\b(?=(\\s+[\\w&/-]+)?\\s+(engineer|engineering)\\b)",
+        "rescueTokens": [
+          "software",
+          "platform",
+          "backend",
+          "back end",
+          "full stack",
+          "fullstack",
+          "cloud",
+          "data platform",
+          "devops",
+          "infrastructure",
+          "api",
+          "services",
+          "web",
+          "developer",
+          ".net",
+          "java",
+          "python"
+        ]
+      },
+      {
+        "category": "hardware and product design",
+        "pattern": "\\b(asic|fpga|dft|pcb|rf|analog|mixed[- ]signal|ic|chip|silicon|soc|physical design|design verification|formal verification|layout|hardware|electronics?|thermal|avionics|wire harness|electrical harness|harness design|optics|photonics|power electronics|mechanical|electrical|signal integrity)\\b(?=.*\\b(engineer|designer|architect)\\b)|\\b(product|mechanical|electrical|industrial) design(?= engineer\\b)|\\barchitectural designer\\b|\\bproject architect\\b|\\bbim\\b",
+        "rescueTokens": [
+          "software",
+          "platform",
+          "backend",
+          "back end",
+          "full stack",
+          "fullstack",
+          "cloud",
+          "data platform",
+          "devops",
+          "infrastructure",
+          "api",
+          "services",
+          "web",
+          "developer",
+          ".net",
+          "java",
+          "python"
+        ]
+      },
+      {
+        "category": "clinical programming",
+        "pattern": "\\b(statistical|sas|clinical) programmer\\b",
+        "rescueTokens": [
+          "software",
+          "platform",
+          "backend",
+          "back end",
+          "full stack",
+          "fullstack",
+          "cloud",
+          "data platform",
+          "devops",
+          "infrastructure",
+          "api",
+          "services",
+          "web",
+          "developer",
+          ".net",
+          "java",
+          "python"
+        ]
+      }
+    ],
+    "keepPatterns": [
+      "member of technical staff"
+    ]
+  },
+  "hardwareCompanies": [
+    "Example Silicon Corp"
+  ],
+  "ingest": {
+    "sources": [
+      "greenhouse",
+      "ashby",
+      "lever",
+      "workday",
+      "smartrecruiters",
+      "workable",
+      "rippling"
+    ],
+    "titleTerms": [
+      "engineer",
+      "developer",
+      "programmer",
+      "architect",
+      "technical staff"
+    ]
+  },
+  "remote": {
+    "locationTerms": [
+      "remote",
+      "work from home",
+      "wfh",
+      "virtual",
+      "distributed",
+      "home-based",
+      "anywhere",
+      "work at home",
+      "telecommuter",
+      "offsite",
+      "off-site"
+    ],
+    "descriptionPhrases": [
+      "fully remote",
+      "100% remote",
+      "remote-first",
+      "remote first",
+      "remote position",
+      "remote role",
+      "remote opportunity",
+      "remote-friendly",
+      "remote friendly",
+      "remote eligible",
+      "open to remote",
+      "work remotely",
+      "working remotely",
+      "work from home",
+      "work from anywhere",
+      "remote within the us",
+      "remote in the us",
+      "remote (us)",
+      "remote - us",
+      "location: remote",
+      "this is a remote",
+      "distributed team",
+      "fully distributed",
+      "home-based",
+      "anywhere in the us",
+      "location flexible"
+    ],
+    "hybridCountsOnlyInMetro": true,
+    "descriptionPhrasesNeedGenericLocation": true
+  },
+  "metro": {
+    "homeState": null,
+    "places": [
+      {
+        "name": "Minneapolis",
+        "requiresState": null
+      },
+      {
+        "name": "Saint Paul",
+        "requiresState": null
+      },
+      {
+        "name": "St. Paul",
+        "requiresState": null
+      },
+      {
+        "name": "Bloomington",
+        "requiresState": [
+          "MN",
+          "Minnesota",
+          "Minn"
+        ]
+      },
+      {
+        "name": "Plymouth",
+        "requiresState": [
+          "MN",
+          "Minnesota",
+          "Minn"
+        ]
+      },
+      {
+        "name": "Roseville",
+        "requiresState": [
+          "MN",
+          "Minnesota",
+          "Minn"
+        ]
+      },
+      {
+        "name": "Eden Prairie",
+        "requiresState": null
+      },
+      {
+        "name": "Edina",
+        "requiresState": null
+      },
+      {
+        "name": "Maple Grove",
+        "requiresState": null
+      },
+      {
+        "name": "Eagan",
+        "requiresState": null
+      }
+    ]
+  },
+  "freshness": {
+    "maxPostingAgeDays": 90
+  },
+  "roles": {
+    "removeFamilies": [
+      "sales_or_presales",
+      "it_admin_support",
+      "security_analyst_operations",
+      "analytics_bi",
+      "hardware_electrical_mechanical",
+      "qa_manual",
+      "product_project_program",
+      "non_technical"
+    ]
+  },
+  "rules": {
+    "enabled": []
+  },
+  "prune": {
+    "rules": []
+  },
+  "rank": {
+    "weights": {
+      "stackHit": 12,
+      "agentExposure": 10,
+      "agentNone": 6,
+      "agentRequired": 0,
+      "ageUnderOneDay": 12,
+      "ageOneToThreeDays": 6,
+      "employerDirect": 6,
+      "agencyNamedClient": 2,
+      "agencyUnnamedClient": 2,
+      "repostingAccount": -8,
+      "salaryPublished": 5,
+      "repost": -3,
+      "checkLocation": -10,
+      "contract": -10,
+      "iacMentioned": -6,
+      "deepDistributed": -5,
+      "clearanceSponsored": -5,
+      "selfDisqualifier": -4,
+      "travel": -4,
+      "devrel": -3,
+      "payLowTop": 0,
+      "payHighBottom": 0
+    }
+  },
+  "stack": {
+    "items": [
+      { "name": "Python", "aliases": [] },
+      { "name": "PostgreSQL", "aliases": ["postgres"] },
+      { "name": "Kubernetes", "aliases": ["k8s"] },
+      { "name": "Go", "aliases": ["golang"] }
+    ]
+  }
+}

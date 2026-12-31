@@ -1,0 +1,10 @@
+{
+ "type": "object",
+ "additionalProperties":false,
+ "properties": {
+  "track": { "type": "string", "enum": ["ic", "coding_lead", "people_manager", "unclear"] },
+  "level": { "type": "string", "enum": ["entry_junior", "mid", "senior", "staff_plus", "unclear"] },
+  "quote": { "type": "string" }
+ },
+ "required": ["track", "level", "quote"]
+}

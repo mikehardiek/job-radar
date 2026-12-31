@@ -1,0 +1,12 @@
+{
+ "type": "object",
+ "additionalProperties":false,
+ "properties": {
+  "product_is_agents": { "type": "boolean" },
+  "product_quote": { "type": "string" },
+  "framework_required": { "type": "boolean" },
+  "frameworks": { "type": "array", "items": { "type": "string" } },
+  "framework_quote": { "type": "string" }
+ },
+ "required": ["product_is_agents", "product_quote", "framework_required", "frameworks", "framework_quote"]
+}

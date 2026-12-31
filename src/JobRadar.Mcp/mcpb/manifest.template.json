@@ -1,0 +1,93 @@
+{
+  "manifest_version": "0.3",
+  "name": "job-radar-tracker",
+  "display_name": "Job Radar tracker",
+  "version": "1.4.0",
+  "description": "Read the Job Radar inbox, shortlist and job details, and read and update the application tracker: find rows, add leads and applications, change status, add notes, mark radar jobs applied, and keep interview rounds, contacts, a prep document, application form answers and the files sent per application; restore removed items, read the change log, link jobs and start a run.",
+  "author": {
+    "name": "Job Radar"
+  },
+  "server": {
+    "type": "binary",
+    "entry_point": "README.md",
+    "mcp_config": {
+      "command": "__JOBRADAR_MCP_EXE__",
+      "args": [
+        "--connection",
+        "${user_config.connection_string}",
+        "--file-folders",
+        "${user_config.file_folders}"
+      ]
+    }
+  },
+  "tools": [
+    { "name": "list_applications", "description": "List the tracker by section: in motion, pending and concluded." },
+    { "name": "find_applications", "description": "Find applications by part of a company name or job title." },
+    { "name": "get_application", "description": "Show one application in full, with its notes and optionally its posting text." },
+    { "name": "add_lead", "description": "Add a recruiter lead, a role a recruiter brought that has not been applied to." },
+    { "name": "add_application", "description": "Add an application made outside the radar." },
+    { "name": "set_status", "description": "Change an application's status and record a status note." },
+    { "name": "update_details", "description": "Update where it stands, comp, next step or resume variant." },
+    { "name": "add_note", "description": "Add a dated note to an application." },
+    { "name": "correct_application", "description": "Correct an application's company, title or applied date." },
+    { "name": "set_posting_text", "description": "Add posting text to an application that has none." },
+    { "name": "add_round", "description": "Add an interview round to an application, in the user's local time." },
+    { "name": "update_round", "description": "Change an interview round: date, time, details, notes before and after, or cancel it." },
+    { "name": "get_round", "description": "Show one interview round with its notes in full." },
+    { "name": "list_rounds", "description": "List an application's interview rounds, soonest first." },
+    { "name": "list_upcoming_rounds", "description": "List the coming interview rounds across open applications, and overdue ones." },
+    { "name": "add_contact", "description": "Add a recruiter, hiring manager, interviewer or referral to an application." },
+    { "name": "update_contact", "description": "Change a contact of an application." },
+    { "name": "remove_contact", "description": "Remove a contact from an application when they are on no round other than cancelled ones; restore_removed brings them back." },
+    { "name": "get_prep_document", "description": "Read an application's prep document, in parts for a long one." },
+    { "name": "set_prep_document", "description": "Replace an application's prep document; the previous version is kept." },
+    { "name": "append_prep_document", "description": "Add text to the end of an application's prep document." },
+    { "name": "restore_prep_document", "description": "Bring back the previous version of an application's prep document." },
+    { "name": "mark_applied", "description": "Record that a radar job was applied to, keeping a copy of the posting; it leaves the shortlist." },
+    { "name": "add_answers", "description": "Save application form questions with the answers given, in one batch." },
+    { "name": "list_answers", "description": "List an application's saved questions and answers, long answers cut." },
+    { "name": "get_answer", "description": "Read one saved answer in full, in parts for a long one." },
+    { "name": "update_answer", "description": "Change the question or the answer of a saved answer." },
+    { "name": "remove_answer", "description": "Remove a saved answer from an application." },
+    { "name": "reorder_answers", "description": "Put an application's saved answers in a new order." },
+    { "name": "find_files", "description": "Find resumes and cover letters by name in the folders allowed in the settings." },
+    { "name": "attach_file", "description": "Attach a PDF, DOCX, TXT or MD file from an allowed folder to an application." },
+    { "name": "attach_text", "description": "Attach text as sent, such as a pasted cover letter, as a .txt or .md file." },
+    { "name": "list_files", "description": "List the files attached to an application." },
+    { "name": "remove_file", "description": "Remove an attached file from an application." },
+    { "name": "update_note", "description": "Change a note's date or text." },
+    { "name": "remove_note", "description": "Remove a note from an application; restore_removed brings it back." },
+    { "name": "link_job", "description": "Link an application made outside the radar to the radar job it was for." },
+    { "name": "unlink_job", "description": "Take the radar job off an application; the posting copy stays." },
+    { "name": "delete_application", "description": "Remove a whole application, such as a duplicate; restore_removed brings it back." },
+    { "name": "list_removed", "description": "List removed applications, or an application's removed notes, answers, contacts and files." },
+    { "name": "restore_removed", "description": "Bring back a removed application, note, answer, contact or file." },
+    { "name": "list_changes", "description": "List the changes the connector made, newest first, with the tool that undoes each." },
+    { "name": "get_change", "description": "Read one change with the values it overwrote, in parts for a long one." },
+    { "name": "start_run", "description": "Start a Job Radar run now with the installed worker; refused while one runs or within 10 minutes of the last start." },
+    { "name": "run_status", "description": "Show whether a run is in progress and the latest runs with their state, counts and errors." },
+    { "name": "list_inbox", "description": "List the inbox: kept jobs not yet marked or applied to, best score first." },
+    { "name": "list_shortlist", "description": "List the shortlist: jobs marked interested and not yet applied to." },
+    { "name": "get_job", "description": "Show one job's score reasons, facts, links and optionally its description." }
+  ],
+  "user_config": {
+    "connection_string": {
+      "type": "string",
+      "title": "Database connection string",
+      "description": "Leave blank when user secrets or the web app's settings hold it.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    },
+    "file_folders": {
+      "type": "directory",
+      "title": "File folders",
+      "description": "Folders Claude may attach resumes and cover letters from (PDF, DOCX, TXT, MD). Subfolders are included.",
+      "multiple": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32"]
+  }
+}

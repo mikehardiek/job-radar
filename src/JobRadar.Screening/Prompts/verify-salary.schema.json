@@ -1,0 +1,25 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "ranges": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "min": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+     "max": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+     "bound": { "type": "string", "enum": ["range", "exact", "minimum", "maximum"] },
+     "currency": { "type": "string" },
+     "period": { "type": "string", "enum": ["year", "hour", "week", "month", "unknown"] },
+     "kind": { "type": "string", "enum": ["base", "ote", "level", "not_base", "unknown"] },
+     "places": { "type": "array", "items": { "type": "string" } },
+     "quote": { "type": "string" }
+    },
+    "required": ["min", "max", "bound", "currency", "period", "kind", "places", "quote"]
+   }
+  }
+ },
+ "required": ["ranges"]
+}

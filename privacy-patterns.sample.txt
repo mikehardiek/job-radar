@@ -1,0 +1,21 @@
+# Sample privacy patterns. Copy to %APPDATA%\job-radar\privacy-patterns.txt and replace every
+# example line with your own details; the examples match this repository's own tests and docs.
+# One regex per line, case-insensitive. Prefix a line with (?-i) to make it case-sensitive.
+# Blank lines and lines starting with # are ignored.
+# Add privacy:allow to a source line to suppress a false positive on that line only.
+# Matching is per line, so write multi-word patterns with [\s_&;-]* style separators (e.g. acme[\s_-]*widgets, or acme(?:[\s_&;-]|nbsp)*widgets for HTML entities) to catch Acme_Widgets, AcmeWidgets and Acme&nbsp;Widgets.
+
+# your name, email address and GitHub username
+Jane\s+Doe
+jane\.doe@example\.com
+
+# salary floor and ceiling
+\b100,?000\b
+\b100k\b
+
+# home metro area
+Springfield
+
+# companies you target or exclude (common words: case-sensitive and bounded)
+Acme\s+Widgets
+(?-i)\bAcme\b

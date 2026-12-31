@@ -1,0 +1,10 @@
+{
+ "type": "object",
+ "additionalProperties":false,
+ "properties": {
+  "required": { "type": "string", "enum": ["yes", "no", "unsure"] },
+  "section": { "type": "string", "enum": ["required", "preferred", "other"] },
+  "quote": { "type": "string" }
+ },
+ "required": ["required", "section", "quote"]
+}

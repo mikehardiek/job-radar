@@ -1,0 +1,178 @@
+{
+  "salary": {
+    "floorUsd": 120000,
+    "ceilingUsd": 300000
+  },
+  "titles": {
+    "removals": [
+      {
+        "category": "example-rescue",
+        "pattern": "\\bgizmo\\b",
+        "rescueTokens": [
+          "platform",
+          "flux capacitor",
+          ".net"
+        ]
+      },
+      {
+        "category": "example-lookahead",
+        "pattern": "\\bcog\\b(?=(\\s+[\\w&/-]+)?\\s+(engineer|engineering)\\b)",
+        "rescueTokens": [
+          "platform",
+          "flux capacitor"
+        ]
+      },
+      {
+        "category": "example-lookbehind",
+        "pattern": "(?<!\\bdeluxe\\s)\\bturbine\\b",
+        "rescueTokens": [
+          "platform"
+        ]
+      },
+      {
+        "category": "example-consuming",
+        "pattern": "\\bsprocket\\s+(\\w+\\s+)?engineer\\b",
+        "rescueTokens": [
+          "platform"
+        ]
+      },
+      {
+        "category": "example-plain",
+        "pattern": "\\bwidget\\b",
+        "rescueTokens": []
+      }
+    ],
+    "keepPatterns": [
+      "member of technical staff"
+    ]
+  },
+  "hardwareCompanies": [
+    "Example Silicon Corp"
+  ],
+  "ingest": {
+    "sources": [
+      "greenhouse",
+      "ashby",
+      "lever",
+      "workday",
+      "smartrecruiters",
+      "workable",
+      "rippling"
+    ],
+    "titleTerms": [
+      "engineer",
+      "developer",
+      "programmer",
+      "architect",
+      "technical staff"
+    ]
+  },
+  "remote": {
+    "locationTerms": [
+      "remote",
+      "work from home",
+      "wfh",
+      "virtual",
+      "distributed",
+      "home-based",
+      "anywhere",
+      "work at home",
+      "telecommuter",
+      "offsite",
+      "off-site"
+    ],
+    "descriptionPhrases": [
+      "fully remote",
+      "100% remote",
+      "remote-first",
+      "remote first",
+      "remote position",
+      "remote role",
+      "remote opportunity",
+      "remote-friendly",
+      "remote friendly",
+      "remote eligible",
+      "open to remote",
+      "work remotely",
+      "working remotely",
+      "work from home",
+      "work from anywhere",
+      "remote within the us",
+      "remote in the us",
+      "remote (us)",
+      "remote - us",
+      "location: remote",
+      "this is a remote",
+      "distributed team",
+      "fully distributed",
+      "home-based",
+      "anywhere in the us",
+      "location flexible"
+    ]
+  },
+  "metro": {
+    "homeState": "MN",
+    "places": [
+      {
+        "name": "Minneapolis",
+        "requiresState": null
+      },
+      {
+        "name": "Saint Paul",
+        "requiresState": null
+      },
+      {
+        "name": "St. Paul",
+        "requiresState": null
+      },
+      {
+        "name": "Bloomington",
+        "requiresState": [
+          "MN",
+          "Minnesota",
+          "Minn"
+        ]
+      },
+      {
+        "name": "Plymouth",
+        "requiresState": [
+          "MN",
+          "Minnesota",
+          "Minn"
+        ]
+      },
+      {
+        "name": "Roseville",
+        "requiresState": [
+          "MN",
+          "Minnesota",
+          "Minn"
+        ]
+      },
+      {
+        "name": "Eden Prairie",
+        "requiresState": null
+      },
+      {
+        "name": "Edina",
+        "requiresState": null
+      },
+      {
+        "name": "Maple Grove",
+        "requiresState": null
+      },
+      {
+        "name": "Eagan",
+        "requiresState": null
+      }
+    ]
+  },
+  "stack": {
+    "items": [
+      { "name": "Python", "aliases": [] },
+      { "name": "PostgreSQL", "aliases": ["postgres"] },
+      { "name": "Kubernetes", "aliases": ["k8s"] },
+      { "name": "Go", "aliases": ["golang"] }
+    ]
+  }
+}

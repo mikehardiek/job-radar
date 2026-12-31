@@ -1,0 +1,11 @@
+{
+ "type": "object",
+ "additionalProperties":false,
+ "properties": {
+  "clouds_required": { "type": "array", "items": { "type": "string" } },
+  "alternative_accepted": { "type": "boolean" },
+  "strength": { "type": "string", "enum": ["core", "working", "basic", "unclear"] },
+  "quote": { "type": "string" }
+ },
+ "required": ["clouds_required", "alternative_accepted", "strength", "quote"]
+}

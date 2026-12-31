@@ -1,0 +1,12 @@
+{
+ "type": "object",
+ "additionalProperties":false,
+ "properties": {
+  "tool": { "type": "string" },
+  "years": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+  "years_apply_to_tool": { "type": "string", "enum": ["yes", "no", "unclear"] },
+  "required": { "type": "boolean" },
+  "quote": { "type": "string" }
+ },
+ "required": ["tool", "years", "years_apply_to_tool", "required", "quote"]
+}

@@ -1,0 +1,83 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Runs alone, so no other step shares a machine with the private pattern list. Forks and
+  # Dependabot have no access to the secret, so the scan is skipped there.
+  privacy:
+    if: github.event_name == 'push' && !github.event.repository.fork && github.actor != 'dependabot[bot]'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Privacy scan (tree and history)
+        shell: pwsh
+        env:
+          PRIVACY_PATTERNS: ${{ secrets.PRIVACY_PATTERNS }}
+        run: |
+          if (-not $env:PRIVACY_PATTERNS) { Write-Error 'PRIVACY_PATTERNS secret is missing'; exit 1 }
+          ./scripts/privacy-scan.ps1 -Mode Tree -PatternsFromEnv PRIVACY_PATTERNS
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./scripts/privacy-scan.ps1 -Mode History -PatternsFromEnv PRIVACY_PATTERNS
+          exit $LASTEXITCODE
+
+  # A pull request from a branch of this repository is already covered by its push.
+  build:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Pester tests
+        shell: pwsh
+        run: |
+          Install-Module Pester -MinimumVersion 5.0 -MaximumVersion 5.99 -Scope CurrentUser -Force -SkipPublisherCheck
+          Import-Module Pester -MinimumVersion 5.0 -MaximumVersion 5.99
+          $r = Invoke-Pester tests/privacy -Output Detailed -PassThru
+          if ($r.Result -ne 'Passed') { Write-Error "Pester result: $($r.Result)"; exit 1 }
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Build
+        run: dotnet build --nologo
+
+      - name: Test
+        run: dotnet test --no-build --nologo
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Web (install, codegen check, test, build)
+        shell: pwsh
+        working-directory: web
+        run: |
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run codegen -- --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build
+          exit $LASTEXITCODE

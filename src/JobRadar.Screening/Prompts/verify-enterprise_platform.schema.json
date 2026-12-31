@@ -1,0 +1,11 @@
+{
+ "type": "object",
+ "additionalProperties":false,
+ "properties": {
+  "platform": { "type": "string" },
+  "years": { "anyOf": [{ "type": "integer" }, { "type": "null" }] },
+  "required": { "type": "boolean" },
+  "quote": { "type": "string" }
+ },
+ "required": ["platform", "years", "required", "quote"]
+}

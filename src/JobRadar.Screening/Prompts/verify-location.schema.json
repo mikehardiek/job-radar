@@ -1,0 +1,23 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "arrangements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "kind": { "type": "string", "enum": ["remote", "hybrid", "onsite", "unknown"] },
+     "places": { "type": "array", "items": { "type": "string" } },
+     "country": { "anyOf": [{ "type": "string" }, { "type": "null" }] },
+     "allowed_states": { "type": "array", "items": { "type": "string" } },
+     "excluded_states": { "type": "array", "items": { "type": "string" } },
+     "quote": { "type": "string" }
+    },
+    "required": ["kind", "places", "country", "allowed_states", "excluded_states", "quote"]
+   }
+  }
+ },
+ "required": ["arrangements"]
+}

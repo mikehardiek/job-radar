@@ -1,0 +1,15 @@
+{
+  "location_options": [
+    { "kind": "remote", "places": [], "country": "US", "allowed_states": [], "excluded_states": [], "quote": "Remote, US" }
+  ],
+  "salary": [
+    { "min": 100000, "max": 140000, "bound": "range", "currency": "USD", "period": "year", "kind": "base", "places": [], "quote": "base pay range is 100,000 to 140,000 USD" }
+  ],
+  "compensation_extras": [],
+  "clearance": { "value": "none", "quote": null, "section": "other", "confidence": "high" },
+  "employer_type": { "value": "agency_unnamed_client", "quote": "our client, a growing fintech company", "section": "company_blurb", "confidence": "medium" },
+  "contract_or_w2": { "value": "yes", "quote": "This is a W2 contract role", "section": "other", "confidence": "high" },
+  "seniority_fit": { "value": "staff_plus", "quote": "Staff Software Engineer", "section": "other", "confidence": "high" },
+  "ote_not_base": { "value": "no", "quote": null, "section": "other", "confidence": "high" },
+  "travel_heavy": { "value": "yes", "quote": "travel up to 50% of the time", "section": "responsibilities", "confidence": "high" }
+}

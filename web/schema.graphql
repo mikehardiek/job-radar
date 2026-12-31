@@ -1,0 +1,352 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type Query {
+  "Kept jobs best first, without marked, applied or excluded ones (and their true copies). At most 100 per page."
+  inbox(
+    filter: InboxFilterInput
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+  ): InboxConnection
+    @listSize(
+      assumedSize: 100
+      slicingArguments: ["first"]
+      slicingArgumentDefaultValue: 25
+      sizedFields: ["edges", "nodes"]
+      requireOneSlicingArgument: false
+    )
+    @cost(weight: "10")
+  "How many jobs the inbox holds under the filter (all pages)."
+  inboxCount(filter: InboxFilterInput): Int! @cost(weight: "10")
+  "A job with its sanitized posting, score reasons and facts; null when there is no such job."
+  job(id: Long!): JobDetail @cost(weight: "10")
+  "The interested jobs best first (by score, as the inbox ranks), ties by newest mark, one entry per true copy."
+  shortlist: [InboxItem!]! @cost(weight: "10")
+  "The tracker in its three sections."
+  applications: ApplicationSections! @cost(weight: "10")
+  "One application with its posting copy, files, answers, notes, contacts, rounds and prep document; null when there is no such application."
+  application(id: Long!): ApplicationDetail @cost(weight: "10")
+  "Scheduled rounds of open applications dated today through today plus days (1 to 60), and overdue ones; overdue first, then soonest."
+  upcomingRounds(days: Int! = 7): [UpcomingRound!]! @cost(weight: "10")
+  "The latest run of any outcome, and the latest that succeeded."
+  lastRun: LastRuns! @cost(weight: "10")
+  "The last successful backup export (time and folder name); null when none was recorded."
+  lastBackup: BackupInfo @cost(weight: "10")
+}
+
+type Mutation {
+  "Marks the job interested and captures its posting. Repeating it changes nothing; so does marking a job already on the shortlist through a true copy (undoToken is then null)."
+  markInterested(jobId: Long!): MarkResult! @cost(weight: "10")
+  "Passes on the job, and on every interested mark covering it (its own or a true copy's), so it leaves the shortlist for good; with excludeCompany the company is never shown again."
+  pass(jobId: Long!, excludeCompany: Boolean!): MarkResult! @cost(weight: "10")
+  "Undoes the action that returned undoToken, and only the rows it wrote: an interested mark a pass replaced comes back, a mark the action created is removed, with the company exclude it created. A second undo with the same token changes nothing."
+  undoAction(jobId: Long!, undoToken: String!): UndoResult! @cost(weight: "10")
+  "A pass without excluding the company."
+  notForMe(jobId: Long!): MarkResult! @cost(weight: "10")
+}
+
+type ApplicationAnswer {
+  id: Long!
+  position: Int!
+  question: String!
+  answer: String!
+}
+
+type ApplicationDetail {
+  notes: [ApplicationNote!]!
+  summary: ApplicationSummary!
+  url: String
+  legacyNotes: String
+  posting: PostingCopyView
+  files: [ApplicationFileInfo!]!
+  answers: [ApplicationAnswer!]!
+  repostedOn: LocalDate
+  contacts: [ContactView!]!
+  rounds: [RoundDetail!]!
+  prepHtml: String
+  prepLength: Int!
+}
+
+type ApplicationFileInfo {
+  id: Long!
+  kind: String!
+  fileName: String!
+  contentType: String!
+  sizeBytes: Int!
+  sha256: String!
+  uploadedAt: DateTime!
+}
+
+type ApplicationNote {
+  id: Long!
+  on: LocalDate!
+  text: String!
+}
+
+type ApplicationSections {
+  inMotion: [ApplicationSummary!]!
+  pending: [ApplicationSummary!]!
+  concluded: [ApplicationSummary!]!
+}
+
+type ApplicationSummary {
+  id: Long!
+  jobId: Long
+  company: String!
+  title: String!
+  status: ApplicationStatus!
+  appliedOn: LocalDate
+  statusChangedOn: LocalDate
+  resumeVariant: String
+  whereItStands: String
+  comp: String
+  nextStep: String
+  deadOn: LocalDate
+  manualNeeded: Boolean!
+  source: String!
+}
+
+type BackupInfo {
+  at: DateTime!
+  name: String!
+}
+
+type ContactView {
+  id: Long!
+  name: String!
+  role: String
+  relationship: String!
+  email: String
+  linkedInUrl: String
+  note: String
+}
+
+type FactLine {
+  label: String!
+  value: String!
+}
+
+"A connection to a list of items."
+type InboxConnection {
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "A list of edges."
+  edges: [InboxEdge!]
+  "A flattened list of the nodes."
+  nodes: [InboxItem]
+}
+
+"An edge in a connection."
+type InboxEdge {
+  "A cursor for use in pagination."
+  cursor: String!
+  "The item at the end of the edge."
+  node: InboxItem
+}
+
+type InboxItem {
+  jobId: Long!
+  score: Int!
+  title: String!
+  company: String!
+  location: String
+  pay: String
+  ageDays: Int
+  stackHits: [String!]!
+  flags: [String!]!
+  isNew: Boolean!
+  closed: Boolean!
+  action: String
+  takenDownAt: DateTime
+}
+
+type JobDetail {
+  item: InboxItem!
+  descriptionHtml: String!
+  reasons: [ScoreReason!]!
+  facts: [FactLine!]!
+  url: String!
+  applyUrl: String
+  state: JobState!
+  applicationId: Long
+  payDetail: PayDetail
+}
+
+type LastRuns {
+  latest: RunInfo
+  latestSucceeded: RunInfo
+}
+
+type MarkResult {
+  undoToken: String
+}
+
+"Information about pagination in a connection."
+type PageInfo {
+  "Indicates whether more edges exist following the set defined by the clients arguments."
+  hasNextPage: Boolean!
+  "Indicates whether more edges exist prior the set defined by the clients arguments."
+  hasPreviousPage: Boolean!
+  "When paginating backwards, the cursor to continue."
+  startCursor: String
+  "When paginating forwards, the cursor to continue."
+  endCursor: String
+}
+
+type PayDetail {
+  status: String!
+  unreadableWhy: String
+  yearMin: Int
+  yearMax: Int
+  currency: String
+  shape: String
+  kind: String
+  source: String
+  choice: String
+  choiceDetail: String
+  statedMin: Float
+  statedMax: Float
+  statedPeriod: String
+  hasBonus: Boolean!
+  hasEquity: Boolean!
+  extras: [PayExtraLine!]!
+  conflict: Boolean!
+  text: String
+}
+
+type PayExtraLine {
+  type: String!
+  percent: Float
+  amount: Float
+  source: String!
+}
+
+type PostingCopyView {
+  id: Long!
+  title: String!
+  company: String!
+  location: String
+  paySummary: String
+  url: String!
+  applyUrl: String
+  descriptionHtml: String
+  descriptionText: String!
+  capturedAt: DateTime!
+  source: String!
+}
+
+type RoundDetail {
+  summary: RoundSummary!
+  prepNotes: String
+  questionsAsked: String
+  wentWell: String
+  weakSpots: String
+  read: String
+}
+
+type RoundSummary {
+  at: String
+  id: Long!
+  applicationId: Long!
+  on: LocalDate!
+  kind: String!
+  format: String
+  lengthMinutes: Int
+  status: String!
+  title: String
+  outcome: String
+  with: [ContactView!]!
+}
+
+type RunInfo {
+  id: Long!
+  state: String!
+  startedAt: DateTime!
+  finishedAt: DateTime
+}
+
+type ScoreReason {
+  text: String!
+  points: Int
+}
+
+type UndoResult {
+  undone: Boolean!
+  decisionRemoved: Boolean!
+}
+
+type UpcomingRound {
+  round: RoundSummary!
+  company: String!
+  title: String!
+  overdue: Boolean!
+}
+
+input InboxFilterInput {
+  newOnly: Boolean
+  hasPay: Boolean
+  stackHit: Boolean
+  employerType: String
+  flags: [String!]
+}
+
+enum ApplicationStatus {
+  APPLIED
+  INTERVIEWING
+  OFFER
+  REJECTED
+  NO_RESPONSE
+  JOB_FILLED
+  WITHDRAWN
+  LEAD
+  NOT_SUBMITTED
+}
+
+enum JobState {
+  NEW
+  INTERESTED
+  PASSED
+  APPLIED
+}
+
+"The `DateTime` scalar type represents a date and time with time zone offset information."
+scalar DateTime
+  @specifiedBy(url: "https://scalars.graphql.org/chillicream/date-time.html")
+
+"The `LocalDate` scalar type represents a date without time or time zone information."
+scalar LocalDate
+  @specifiedBy(url: "https://scalars.graphql.org/chillicream/local-date.html")
+
+"The `Long` scalar type represents a signed 64-bit integer."
+scalar Long
+  @specifiedBy(url: "https://scalars.graphql.org/chillicream/long.html")
+
+"The purpose of the `cost` directive is to define a `weight` for GraphQL types, fields, and arguments. Static analysis can use these weights when calculating the overall cost of a query or response."
+directive @cost(
+  "The `weight` argument defines what value to add to the overall cost for every appearance, or possible appearance, of a type, field, argument, etc."
+  weight: String!
+) on
+  | SCALAR
+  | OBJECT
+  | FIELD_DEFINITION
+  | ARGUMENT_DEFINITION
+  | ENUM
+  | INPUT_FIELD_DEFINITION
+
+"The purpose of the `@listSize` directive is to either inform the static analysis about the size of returned lists (if that information is statically available), or to point the analysis to where to find that information."
+directive @listSize(
+  "The `assumedSize` argument can be used to statically define the maximum length of a list returned by a field."
+  assumedSize: Int
+  "The `slicingArguments` argument can be used to define which of the field's arguments with numeric type are slicing arguments, so that their value determines the size of the list returned by that field. It may specify a list of multiple slicing arguments."
+  slicingArguments: [String!]
+  "The `slicingArgumentDefaultValue` argument can be used to define a default value for a slicing argument, which is used if the argument is not present in a query."
+  slicingArgumentDefaultValue: Int
+  "The `sizedFields` argument can be used to define that the value of the `assumedSize` argument or of a slicing argument does not affect the size of a list returned by a field itself, but that of a list returned by one of its sub-fields."
+  sizedFields: [String!]
+  "The `requireOneSlicingArgument` argument can be used to inform the static analysis that it should expect that exactly one of the defined slicing arguments is present in a query. If that is not the case (i.e., if none or multiple slicing arguments are present), the static analysis may throw an error."
+  requireOneSlicingArgument: Boolean = true
+) on FIELD_DEFINITION

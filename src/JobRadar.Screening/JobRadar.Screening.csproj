@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\JobRadar.Core\JobRadar.Core.csproj" />
+    <ProjectReference Include="..\JobRadar.Data\JobRadar.Data.csproj" />
+    <ProjectReference Include="..\JobRadar.Ingest\JobRadar.Ingest.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Anthropic" Version="13.14.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Prompts\role.md" LogicalName="JobRadar.Screening.Prompts.role.md" />
+    <EmbeddedResource Include="Prompts\role-verify.md" LogicalName="JobRadar.Screening.Prompts.role-verify.md" />
+    <EmbeddedResource Include="Prompts\facts.md" LogicalName="JobRadar.Screening.Prompts.facts.md" />
+    <EmbeddedResource Include="Prompts\facts-a.schema.json" LogicalName="JobRadar.Screening.Prompts.facts-a.schema.json" />
+    <EmbeddedResource Include="Prompts\facts-b.schema.json" LogicalName="JobRadar.Screening.Prompts.facts-b.schema.json" />
+    <EmbeddedResource Include="Prompts\verify-language.md" LogicalName="JobRadar.Screening.Prompts.verify-language.md" />
+    <EmbeddedResource Include="Prompts\verify-language.schema.json" LogicalName="JobRadar.Screening.Prompts.verify-language.schema.json" />
+    <EmbeddedResource Include="Prompts\verify-iac_years.md" LogicalName="JobRadar.Screening.Prompts.verify-iac_years.md" />
+    <EmbeddedResource Include="Prompts\verify-iac_years.schema.json" LogicalName="JobRadar.Screening.Prompts.verify-iac_years.schema.json" />
+    <EmbeddedResource Include="Prompts\verify-cloud.md" LogicalName="JobRadar.Screening.Prompts.verify-cloud.md" />
+    <EmbeddedResource Include="Prompts\verify-cloud.schema.json" LogicalName="JobRadar.Screening.Prompts.verify-cloud.schema.json" />
+    <EmbeddedResource Include="Prompts\verify-clearance.md" LogicalName="JobRadar.Screening.Prompts.verify-clearance.md" />
+    <EmbeddedResource Include="Prompts\verify-clearance.schema.json" LogicalName="JobRadar.Screening.Prompts.verify-clearance.schema.json" />
+    <EmbeddedResource Include="Prompts\verify-agents_product.md" LogicalName="JobRadar.Screening.Prompts.verify-agents_product.md" />
+    <EmbeddedResource Include="Prompts\verify-agents_product.schema.json" LogicalName="JobRadar.Screening.Prompts.verify-agents_product.schema.json" />
+    <EmbeddedResource Include="Prompts\verify-security_domain.md" LogicalName="JobRadar.Screening.Prompts.verify-security_domain.md" />
+    <EmbeddedResource Include="Prompts\verify-security_domain.schema.json" LogicalName="JobRadar.Screening.Prompts.verify-security_domain.schema.json" />
+    <EmbeddedResource Include="Prompts\verify-enterprise_platform.md" LogicalName="JobRadar.Screening.Prompts.verify-enterprise_platform.md" />
+    <EmbeddedResource Include="Prompts\verify-enterprise_platform.schema.json" LogicalName="JobRadar.Screening.Prompts.verify-enterprise_platform.schema.json" />
+    <EmbeddedResource Include="Prompts\verify-seniority.md" LogicalName="JobRadar.Screening.Prompts.verify-seniority.md" />
+    <EmbeddedResource Include="Prompts\verify-seniority.schema.json" LogicalName="JobRadar.Screening.Prompts.verify-seniority.schema.json" />
+    <EmbeddedResource Include="Prompts\verify-location.md" LogicalName="JobRadar.Screening.Prompts.verify-location.md" />
+    <EmbeddedResource Include="Prompts\verify-location.schema.json" LogicalName="JobRadar.Screening.Prompts.verify-location.schema.json" />
+    <EmbeddedResource Include="Prompts\verify-salary.md" LogicalName="JobRadar.Screening.Prompts.verify-salary.md" />
+    <EmbeddedResource Include="Prompts\verify-salary.schema.json" LogicalName="JobRadar.Screening.Prompts.verify-salary.schema.json" />
+    <EmbeddedResource Include="Prompts\verify-travel.md" LogicalName="JobRadar.Screening.Prompts.verify-travel.md" />
+    <EmbeddedResource Include="Prompts\verify-travel.schema.json" LogicalName="JobRadar.Screening.Prompts.verify-travel.schema.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="JobRadar.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec pwsh -NoProfile -File scripts/privacy-scan.ps1 -Mode CommitMsg -MessageFile "$1"

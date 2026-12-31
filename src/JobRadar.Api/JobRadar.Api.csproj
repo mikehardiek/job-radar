@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>JobRadar.Api</RootNamespace>
+    <UserSecretsId>job-radar-worker</UserSecretsId>
+    <!-- Hot Chocolate's implicit usings bring HotChocolate.Path into every file; the GraphQL files import what they use. -->
+    <HotChocolateImplicitUsings>disable</HotChocolateImplicitUsings>
+    <HotChocolateCompositeImplicitUsings>disable</HotChocolateCompositeImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\JobRadar.App\JobRadar.App.csproj" />
+    <ProjectReference Include="..\JobRadar.Core\JobRadar.Core.csproj" />
+    <ProjectReference Include="..\JobRadar.Data\JobRadar.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Pinned: Hot Chocolate 16 (latest stable major with a net10.0 build). -->
+    <PackageReference Include="HotChocolate.AspNetCore" Version="16.7.8" />
+  </ItemGroup>
+</Project>

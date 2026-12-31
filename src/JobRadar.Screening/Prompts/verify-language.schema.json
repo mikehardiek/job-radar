@@ -1,0 +1,22 @@
+{
+ "type": "object",
+ "additionalProperties":false,
+ "properties": {
+  "languages": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties":false,
+    "properties": {
+     "language": { "type": "string" },
+     "required": { "type": "boolean" },
+     "alternative_accepted": { "type": "boolean" },
+     "main_language": { "type": "string", "enum": ["yes", "no", "unclear"] },
+     "quote": { "type": "string" }
+    },
+    "required": ["language", "required", "alternative_accepted", "main_language", "quote"]
+   }
+  }
+ },
+ "required": ["languages"]
+}

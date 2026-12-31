@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\JobRadar.Core\JobRadar.Core.csproj" />
+    <ProjectReference Include="..\JobRadar.Data\JobRadar.Data.csproj" />
+    <ProjectReference Include="..\JobRadar.Ingest\JobRadar.Ingest.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" Version="1.11.0" />
+    <PackageReference Include="HtmlSanitizer" Version="11.0.74" />
+    <PackageReference Include="Markdig" Version="1.6.0" />
+  </ItemGroup>
+</Project>

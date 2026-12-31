@@ -1,0 +1,10 @@
+{
+ "type": "object",
+ "additionalProperties":false,
+ "properties": {
+  "travel": { "type": "string", "enum": ["heavy_required", "light", "optional", "none", "unclear"] },
+  "amount": { "type": "string" },
+  "quote": { "type": "string" }
+ },
+ "required": ["travel", "amount", "quote"]
+}
